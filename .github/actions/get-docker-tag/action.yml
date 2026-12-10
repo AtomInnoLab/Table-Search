@@ -46,8 +46,7 @@ runs:
         | while IFS=$'\t' read -r id sha branch created; do
             git cat-file -e "$sha^{commit}" 2>/dev/null || continue
             git merge-base --is-ancestor "$sha" HEAD 2>/dev/null || continue
-            date=$(git log -1 --format='%cI' "$sha")
-            printf '%s\t%s\t%s\t%s\n' "$date" "$id" "$sha" "$branch $created"
+            printf '%s\t%s\t%s\t%s\n' "$created" "$id" "$sha" "$branch"
           done > candidates.tsv
       if [ ! -s candidates.tsv ]; then
         echo "❌ ${BRANCH} 上没有可发布的 canary docker_tag"
